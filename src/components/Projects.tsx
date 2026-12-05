@@ -23,7 +23,19 @@ function ProjectCard({ project, lang }: { project: Project; lang: string }) {
     return (
         <article className="bg-app-surface rounded-xl overflow-hidden border border-app-surface-hover hover:border-app-accent/50 focus-within:border-app-accent transition-colors flex flex-col">
             <div className="h-40 bg-white p-6">
-                <img src={project.image || '/NoPreview.png'} alt="" width={400} height={160} loading="lazy" decoding="async" className="w-full h-full object-contain" />
+                <img
+                    src={project.image || '/NoPreview.png'}
+                    alt=""
+                    width={400}
+                    height={160}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-contain"
+                    onError={(event) => {
+                        event.currentTarget.onerror = null;
+                        event.currentTarget.src = '/NoPreview.png';
+                    }}
+                />
             </div>
             <div className="p-6 flex flex-col flex-1">
                 <h3 className="text-xl font-bold mb-3">{project.title}</h3>
